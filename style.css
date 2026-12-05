@@ -1,0 +1,503 @@
+
+/* =================================
+   1. GLOBAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #101010;
+    color: #F5F1EB;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+/* =================================
+   2. NAVIGATION BAR
+================================= */
+
+header {
+    background-color: #101010;
+    padding: 20px 8%;
+    border-bottom: 1px solid #292929;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    color: #F07842;
+    font-size: 24px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #F5F1EB;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #F07842;
+}
+
+/* =================================
+   3. HOME SECTION
+================================= */
+
+#home {
+    min-height: 85vh;
+    padding: 100px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#home h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    letter-spacing: 0.2px;
+}
+
+#home h2 {
+    color: #F07842;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+#home p {
+    color: #999999;
+    font-size: 18px;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+#home a {
+    display: inline-block;
+    background-color: #F07842;
+    color: #101010;
+    padding: 12px 25px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+#home a:hover {
+    background-color: #FF9565;
+}
+
+/* =================================
+   4. COMMON SECTION STYLING
+================================= */
+
+section:not(#home) {
+    padding: 80px 8%;
+}
+
+section:not(#home) h2 {
+    color: #F07842;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+section:not(#home) p {
+    color: #B0B0B0;
+    max-width: 750px;
+}
+
+/* =================================
+   5. SKILLS SECTION
+================================= */
+
+#skills ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    list-style: none;
+}
+
+#skills li {
+    background-color: #1C1C1C;
+    border: 1px solid #303030;
+    padding: 18px;
+    text-align: center;
+    border-radius: 8px;
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+#skills li:hover {
+    transform: translateY(-5px);
+    border-color: #F07842;
+}
+
+/* =================================
+   6. PROJECTS SECTION
+================================= */
+
+#projects div {
+    background-color: #1C1C1C;
+    border: 1px solid #303030;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    transition: transform 0.3s ease;
+}
+
+#projects .project-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#projects .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(240, 120, 66, 0.15);
+}
+
+#projects h3 {
+    color: #F5F1EB;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+/* =================================
+   7. CONTACT SECTION
+================================= */
+
+#contact a {
+    color: #F07842;
+    text-decoration: none;
+}
+
+#contact a:hover {
+    text-decoration: underline;
+}
+
+/* =================================
+   8. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #292929;
+    color: #777777;
+    font-size: 14px;
+}
+
+/* =================================
+   9. RESPONSIVE DESIGN
+================================= */
+
+/* Tablets and smaller laptops */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #home {
+        padding: 80px 5%;
+        min-height: 75vh;
+    }
+
+    #home h1 {
+        font-size: 48px;
+        letter-spacing: -1px;
+    }
+
+    #home h2 {
+        font-size: 20px;
+    }
+
+    section:not(#home) {
+        padding: 60px 5%;
+    }
+
+    #skills ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile phones */
+
+@media (max-width: 480px) {
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav ul li a {
+        font-size: 13px;
+    }
+
+    #home h1 {
+        font-size: 38px;
+    }
+
+    #home h2 {
+        font-size: 17px;
+    }
+
+    #home p {
+        font-size: 15px;
+    }
+
+    section:not(#home) h2 {
+        font-size: 26px;
+    }
+
+    #skills ul {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    #skills li {
+        padding: 14px 8px;
+    }
+
+    #projects div {
+        padding: 20px;
+    }
+
+    footer {
+        font-size: 12px;
+    }
+}
+/* Mobile navigation button */
+
+#menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid #F07842;
+    color: #F07842;
+    padding: 8px 14px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    #menu-toggle {
+        display: block;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul.show-menu {
+        display: flex;
+    }
+}
+
+
+/* =================================
+   THEME SWITCHER BUTTON
+================================= */
+
+#theme-toggle {
+    background-color: transparent;
+    color: #F07842;
+    border: 1px solid #F07842;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#theme-toggle:hover {
+    background-color: #F07842;
+    color: #101010;
+}
+
+/* =================================
+   LIGHT THEME
+================================= */
+
+body.light-theme {
+    background-color: #F5F1EB;
+    color: #222222;
+}
+
+body.light-theme header {
+    background-color: #F5F1EB;
+    border-bottom-color: #DDD6CC;
+}
+
+body.light-theme nav ul li a {
+    color: #222222;
+}
+
+body.light-theme #home p,
+body.light-theme section:not(#home) p {
+    color: #555555;
+}
+
+body.light-theme #skills li,
+body.light-theme #projects div {
+    background-color: #FFFFFF;
+    border-color: #DDD6CC;
+}
+
+body.light-theme #projects h3 {
+    color: #222222;
+}
+
+body.light-theme footer {
+    border-top-color: #DDD6CC;
+    color: #666666;
+}
+
+body.light-theme #menu-toggle {
+    color: #C65D30;
+    border-color: #C65D30;
+}
+
+/* Smooth theme transition */
+
+body,
+header,
+#skills li,
+#projects div,
+footer {
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(240, 120, 66, 0.2);
+}
+
+
+#about p {
+    max-width: 800px;
+    margin: 20px auto;
+    line-height: 1.8;
+    letter-spacing: 0.3px;
+    font-size: 17px;
+    text-align: left;
+}
+
+
+
+/* About Section Design */
+
+#about {
+    width: 100%;
+    padding: 80px 8%;
+    text-align: center;
+}
+
+#about h2 {
+    font-size: 36px;
+    color: #F07842;
+    margin-bottom: 30px;
+}
+
+#about p {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 0 10px;
+    font-size: 17px;
+    line-height: 1.9;
+    letter-spacing: 0.3px;
+    color: #C8C3BD;
+    text-align: center;
+}
+
+/* Skills Category Headings */
+
+#skills h3 {
+    color: #F07842;
+    font-size: 21px;
+    margin-top: 30px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+#skills li {
+    background-color: #1C1C1C;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+#skills li:hover {
+    border-color: #F07842;
+    transform: translateY(-5px);
+    color: #F07842;
+}
+
+#contact a {
+    color: #F07842;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+#contact a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+#contact p {
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 25px 5%;
+    text-align: center;
+    border-top: 1px solid #333333;
+    font-size: 14px;
+    color: #999999;
+}
+
+footer p {
+    margin: 0;
+}
